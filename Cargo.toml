@@ -1,0 +1,23 @@
+[package]
+name = "compilabs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# GUI framework
+eframe = "0.33.3"
+egui = "0.33.3"
+egui_extras = "0.33.3"
+
+# Graph library for NFA/DFA
+petgraph = "0.8.3"
+
+# Graph visualization
+egui_graphs = "0.29.0"
+
+# Regex parsing
+regex-syntax = "0.8.8"
+
+# Configuration
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"

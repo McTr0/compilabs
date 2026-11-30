@@ -1,0 +1,128 @@
+# NFA 状态图配置文件
+
+[window]
+title = "NFA 状态图示例"
+width = 1440.0
+height = 900.0
+
+[display]
+# 是否启用拖拽
+dragging_enabled = true
+# 是否启用缩放和平移
+zoom_and_pan_enabled = true
+# 是否自适应屏幕
+fit_to_screen_enabled = true
+# 是否始终显示标签
+labels_always = true
+# 标签字体大小（相对于节点半径的比例，默认 0.5）
+label_font_scale = 0.8
+# 节点半径
+node_radius = 25.0
+
+# 字符类（如 `[abc]`）在图中边标签的显示方式：
+# - "explicit": 显式列出字符（调试用）
+# - "alternation": 小字符类显示为 `(a|b|c)`
+# - "canonical": 使用 regex-syntax 的规范化显示（可能出现范围/转义）
+# - "smart": 智能保留有意义的范围（如0-9, a-z），同时展开易混淆的符号范围（推荐）
+class_display = "smart"
+# explicit 模式下展开的最大字符数
+class_explicit_max = 32
+# alternation/smart 模式下使用 (a|b|c) 显示的最大字符数
+class_alternation_max = 4
+
+[edge]
+# 边线宽
+width = 2.0
+# 箭头大小
+tip_size = 15.0
+# 曲线偏移大小（多边时）
+curve_size = 20.0
+# 自环大小（比例系数）
+loop_size = 3.0
+# 边标签字体大小
+label_size = 15.0
+
+# 下一次要分裂的边（仅边线/箭头）高亮颜色，RGB：
+# 例：黄色 [255, 255, 0]；橙色 [255, 165, 0]
+next_edge_color = [0, 0, 255]
+
+[regex]
+# 正则表达式（regex-syntax 语法）
+# 单个正则：
+# pattern = '(a|b)*(aa|bb)(a|b)*'
+
+# 多个正则（每个表达式对应一个 accept 节点）：
+patterns = [
+    '[a-zA-Z_][a-zA-Z0-9_]*',
+    '0|[1-9][0-9]*',
+    '0[1-7][0-7]*',
+    '0x[0-9a-fA-F]+',
+    '\+|-|\*|/|>|<|=|\(|\)|;',
+    'if|then|else|while|do'
+]
+
+# ============ DFA 输入配置 ============
+# NFA 可视化标签页永远使用正则表达式模式
+# DFA 标签页可以选择输入模式
+[dfa_input]
+# 输入模式: "regex" 从正则表达式生成, "graph" 直接定义NFA图
+mode = "regex"
+
+# ============ NFA 图直接定义（当mode="graph"时使用）============
+# 取消注释以下内容并设置 mode = "graph" 来使用图模式
+# [[nfa_graph.nodes]]
+# id = 0
+# is_start = true
+# is_accept = false
+# x = -120.0
+# y = 0.0
+#
+# [[nfa_graph.nodes]]
+# id = 1
+# is_start = false
+# is_accept = true
+# x = 120.0
+# y = 0.0
+#
+# [[nfa_graph.edges]]
+# from = 0
+# to = 1
+# label = "a"
+
+# Token 定义（用于DFA和词法分析器）
+# 每个token包含：id, name, regex, priority（数字越小优先级越高）
+[[tokens]]
+id = 0
+name = "KEYWORD"
+regex = "if|then|else|while|do"
+priority = 1
+
+[[tokens]]
+id = 1
+name = "IDENTIFIER"
+regex = "[a-zA-Z_][a-zA-Z0-9_]*"
+priority = 10
+
+[[tokens]]
+id = 2
+name = "INTEGER_DEC"
+regex = "0|[1-9][0-9]*"
+priority = 5
+
+[[tokens]]
+id = 3
+name = "INTEGER_OCT"
+regex = "0[1-7][0-7]*"
+priority = 5
+
+[[tokens]]
+id = 4
+name = "INTEGER_HEX"
+regex = "0x[0-9a-fA-F]+"
+priority = 5
+
+[[tokens]]
+id = 5
+name = "SYMBOL"
+regex = "\\+|-|\\*|/|>|<|=|\\(|\\)|;"
+priority = 3
